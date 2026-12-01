@@ -263,7 +263,7 @@ python -m pytest
 
 ## 许可
 
-[MIT](LICENSE)。如需换成其他协议或改成你的名字/机构，直接改 `LICENSE` 第一行即可。
+[MIT]
 
 <!--
 推送到 GitHub 后，可以在 README 顶部加 CI 徽章（把 <用户名> 换成自己的）：
