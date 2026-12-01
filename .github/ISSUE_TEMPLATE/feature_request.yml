@@ -1,0 +1,38 @@
+name: 功能建议
+description: 想要新的玩法、新的题，或者哪里用着别扭
+title: "[建议] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: 属于哪一块
+      options:
+        - 学生端玩法
+        - 教师端（出题 / 导入）
+        - 判题规则
+        - 模型与设置
+        - 界面交互
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 现在是什么情况
+      placeholder: 描述你遇到的不方便，越具体越好
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你希望变成什么样
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息（可选）
+      placeholder: 教学场景、学生年级、截图等
+    validations:
+      required: false

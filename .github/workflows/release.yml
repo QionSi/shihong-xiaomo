@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Build exe
+        run: python -m PyInstaller --noconfirm --clean --distpath dist --workpath build shihong_xiaomo.spec
+
+      - name: Package zip
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "dist/诗童小墨.exe" -DestinationPath "dist/诗童小墨-win64.zip"
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/诗童小墨-win64.zip
+          body: |
+            诗童小墨 ${{ github.ref_name }}
+
+            Windows 免安装版：下载 zip 解压，双击 `诗童小墨.exe`。
+            首次运行会弹「模型设置」，可以填自己的密钥，也可以直接点「跳过，进入离线模式」。

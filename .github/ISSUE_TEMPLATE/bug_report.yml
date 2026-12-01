@@ -1,0 +1,50 @@
+name: Bug 报告
+description: 用着不对劲？把现象告诉我们
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先看一眼 `%USERPROFILE%\.shihong_xiaomo\app.log`，
+        里面通常已经写清楚出错原因了。**贴日志前请确认没有把密钥带出来。**
+  - type: dropdown
+    id: run-mode
+    attributes:
+      label: 你是怎么运行的
+      options:
+        - 下载的 exe
+        - 源码 python main.py
+        - 双击 启动.bat
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: 系统版本
+      placeholder: Windows 11 23H2 / macOS 14.5 / Ubuntu 24.04
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开应用
+        2. 点「新回合」
+        3. ……
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 你期望发生什么
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志片段（可选，注意脱敏）
+      render: text
+    validations:
+      required: false
